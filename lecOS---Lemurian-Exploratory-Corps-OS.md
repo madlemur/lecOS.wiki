@@ -1,4 +1,4 @@
-Welcome to the lecOS wiki!
+Initial 0.1.0 functionality
 
 (*boot.ks*)
 + *lexicon* `import`(*filename*)
