@@ -1,37 +1,37 @@
 Initial 0.1.0 functionality
 
-(*boot.ks*)
+**GLOBALS** (*lec_os.ks*) // Key functions of lecOS
 + *lexicon* `import`(*filename*)
-+ *void* `export`(*lexicon*)
++ *void* `export`(*lexicon*) // If the exported lexicon has an `init` key, it will attempt to run it _before_ adding it to the library list
++ *bool* `isImported`(*libname*) // The filename of the library w/o the .ks or path. `/lib/text.ks` becomes `text`
 + *void* `phud`(*string*, *delay*=`3`, *position*=`2`, *size*=`40`, *color*=`YELLOW`, *echo_console*=`FALSE`)
 + *void* `pout`(*string*)
 + *void* `plog`(*string*)
 + *bool* `slog`(*filename*)
 + *string* `padRep`(*width*, *char*, *string*)
++ SAFENAME Ships name with spaces replaced with underscores
 
-**__** (*boot.ks*)
+**__** (*lec_os.ks*) // Some basic, all around useful functions
 + *void* `stage`()
-+ *degrees* `mAngle`(*degrees*)
++ *degrees* `mAngle`(*degrees*) // Normalize an angle to [0, 360]
 + *void* `killWarp`()
-+ *bool* `warpUntil`(*seconds_UT*, *stop_delegate*=`{ RETURN FALSE. }`)
-+ *bool* `doWarp`(*seconds*)
++ *bool* `warpUntil`(*seconds_UT*, *stop_delegate*=`{ RETURN FALSE. }`) // Warp to a specific TIME:SECONDS or until the delegate function returns `true`
++ *bool* `doWarp`(*seconds*) // Warp for a given number of seconds
 
-**diskio** (*diskio.ks*)
+**diskio** (*diskio.ks*) // Helpers for navigating the filesystem
 + *bool* `init`()
-+ *array* `listVolumes`()
-+ *filepath* `findfile`(*filename*)
-+ *filepath* `findspace`(*filename*, *bytes*)
-+ *filepath* `loadfile`(*filename*, *delete_original*=`FALSE`)
-+ *mixed* `runfile`(*filepath*)
-+ *bool* `delfile`(*filepath*)
-+ *bool* `store`(*string*, *filename*, *bytes*=`150`)
-+ *bool* `append`(*string*, *filename*)
++ *filepath* `findfile`(*filename*) // Checks for the file
++ *filepath* `findspace`(*filename*, *bytes*=256) // Checks for free space
++ *filepath* `loadfile`(*filename*, *delete_original*=`FALSE`) // finds a file and copies it from archive (if needed)
++ *void* `runfile`(*filepath*) // Runs the given filepath (use findfile or loadfile to get the path)
++ *void* `delfile`(*filename*) // Deletes the file
 
-**volmgt** (*volmgt.ks*)
-+ *bool* `init`()
-+ *array* `listVolumes`()
-+ *filepath* `findfile`(*filename*)
-+ *filepath* `findspace`(*filename*, *bytes*)
+**volmgt** (*volmgt.ks*) 
++ *bool* `init`() // This overwrites the functions in the diskio library with multi-volume versions
+
+**diskio** (*volmgt.ks*) // Helpers for multi-core systems
++ *filepath* `findfile`(*filename*) // Searches all volumes for the file
++ *filepath* `findspace`(*filename*, *bytes*) // Searches all volumes for free space
 
 **time** (*time.ks*)
 + *void* `setTime`(*timename*, *time*=`TIME:SECONDS`)
